@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #006A4E;
+  --color-deep-green: #004C3F;
+  --color-soft-green: #F0FDF4;
+  --color-revolution-red: #F42A41;
+  --color-dark-red: #C81D32;
+  --color-charcoal: #0F172A;
+  --color-dark-gray: #1E293B;
+  --color-muted-gray: #64748B;
+  --color-light-bg: #F8FAFC;
+  --color-tech-blue: #2563EB;
+  --color-gold-accent: #F59E0B;
+
+  --font-heading: "Cormorant Garamond", serif;
+  --font-body: "Libre Franklin", sans-serif;
+  --font-bangla: "Hind Siliguri", sans-serif;
+  --font-serif: "Playfair Display", serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--color-dark-gray);
+  background-color: var(--color-light-bg);
+  margin: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-bangla {
+  font-family: var(--font-bangla);
+}
+
+.font-display-serif {
+  font-family: var(--font-serif);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-charcoal);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--color-primary), var(--color-gold-accent));
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--color-gold-accent), var(--color-primary));
+}
+
+::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+
+/* ─── Angular Clip ─── */
+.clip-angular {
+  clip-path: polygon(8% 0%, 100% 0%, 100% 92%, 92% 100%, 0% 100%, 0% 8%);
+}
+
+/* ─── Glassmorphism ─── */
+.glass {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+/* ─── Noise Overlay (subtle texture) ─── */
+.noise-overlay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ─── Red CTA Pulse ─── */
+@keyframes ctaGlow {
+  0%, 100% {
+    box-shadow: 0 4px 15px rgba(244, 42, 65, 0.25), 0 0 30px rgba(244, 42, 65, 0.08);
+  }
+  50% {
+    box-shadow: 0 6px 25px rgba(244, 42, 65, 0.35), 0 0 50px rgba(244, 42, 65, 0.12);
+  }
+}
+
+.cta-glow {
+  animation: ctaGlow 3s ease-in-out infinite;
+}
+
+/* ─── Floating Animation ─── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+
+.float-slow {
+  animation: float 6s ease-in-out infinite;
+}
+
+.float-medium {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* ─── Section Divider (elegant ornamental line) ─── */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 5%,
+    var(--color-primary) 30%,
+    var(--color-gold-accent) 50%,
+    var(--color-primary) 70%,
+    transparent 95%
+  );
+  opacity: 0.15;
+}

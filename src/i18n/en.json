@@ -1,0 +1,62 @@
+{
+  "nav": {
+    "about": "About",
+    "vision": "Vision",
+    "journey": "Journey",
+    "gallery": "Gallery",
+    "quotes": "Voice"
+  },
+  "hero": {
+    "heading": "Building Tomorrow's Bangladesh",
+    "subtitle": "Coordinator, National Citizen Party (NCP)",
+    "cta": "Join the Movement"
+  },
+  "about": {
+    "title": "About",
+    "bio_p1": "Nasiruddin Patwary is a young political leader and coordinator of the National Citizen Party (NCP). Born and raised in Bangladesh, he has dedicated his career to empowering youth and building a more transparent, accountable political system.",
+    "bio_p2": "With a deep commitment to grassroots organizing and digital governance, Patwary has emerged as a leading voice for a new generation of Bangladeshi citizens who demand change, justice, and equal opportunity for all.",
+    "stat_years": "Years in Politics",
+    "stat_events": "Events Led",
+    "stat_youth": "Youth Reached",
+    "stat_districts": "Districts Covered"
+  },
+  "vision": {
+    "title": "A Vision for the People",
+    "digital_title": "Digital Bangladesh",
+    "digital_desc": "Leveraging technology to modernize governance, improve public services, and create a digitally empowered citizenry for the 21st century.",
+    "youth_title": "Youth Empowerment",
+    "youth_desc": "Investing in education, skill development, and leadership programs to unlock the potential of Bangladesh's largest demographic.",
+    "economic_title": "Economic Justice",
+    "economic_desc": "Building an equitable economy where opportunity is not a privilege but a right — fair wages, accessible markets, and sustainable growth.",
+    "governance_title": "Transparent Governance",
+    "governance_desc": "Establishing accountability at every level of government through open data, citizen oversight, and zero tolerance for corruption."
+  },
+  "journey": {
+    "title": "The Journey",
+    "2018_title": "Student Movement",
+    "2018_desc": "Began organizing student groups across universities, advocating for education reform and student rights.",
+    "2019_title": "Community Organizing",
+    "2019_desc": "Expanded grassroots efforts to local communities, establishing networks of volunteers and civic advocates.",
+    "2021_title": "Youth Wing Leadership",
+    "2021_desc": "Appointed as head of the Youth Wing, leading campaigns that mobilized thousands of young citizens.",
+    "2022_title": "March for Unity",
+    "2022_desc": "Organized and led the historic March for Unity rally, drawing national attention to the movement for democratic reform.",
+    "2023_title": "NCP Formation",
+    "2023_desc": "Co-founded the National Citizen Party, establishing a new political platform built on transparency and citizen empowerment.",
+    "2024_title": "National Campaign",
+    "2024_desc": "Launched nationwide campaign across 15+ districts, bringing the message of reform directly to the people."
+  },
+  "gallery": {
+    "title": "Gallery",
+    "coming_soon": "Coming Soon"
+  },
+  "quotes": {
+    "quote": "The youth of Bangladesh are not just the future — they are the present. Every voice matters, every action counts.",
+    "attribution": "— Nasiruddin Patwary"
+  },
+  "footer": {
+    "party": "National Citizen Party",
+    "copyright": "© 2026 Nasiruddin Patwary. All rights reserved.",
+    "built_with": "Built with pride for Bangladesh"
+  }
+}
