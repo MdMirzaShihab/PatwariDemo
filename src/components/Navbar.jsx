@@ -6,7 +6,7 @@ import { useScrollPosition } from '../hooks/useScrollPosition';
 import LanguageToggle from './LanguageToggle';
 import ncpLogo from '../assets/images/NCPlogo.png';
 
-const navLinks = ['about', 'vision', 'journey', 'gallery', 'quotes'];
+const navLinks = ['about', 'journey', 'gallery', 'campaign', 'quotes'];
 
 export default function Navbar() {
   const { t } = useTranslation();
@@ -36,25 +36,25 @@ export default function Navbar() {
           <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-neon-green/15 to-transparent" />
         )}
 
-        <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16 lg:h-20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between h-14 sm:h-16 lg:h-20">
           {/* Logo + Name */}
-          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 group">
+          <button onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-2 sm:gap-3 group">
             <div className="relative">
-              <img src={ncpLogo} alt="NCP" className="h-8 lg:h-10 w-8 lg:w-10 object-contain relative z-10" />
+              <img src={ncpLogo} alt="NCP" className="h-7 sm:h-8 lg:h-10 w-7 sm:w-8 lg:w-10 object-contain relative z-10" />
               <div className="absolute inset-0 bg-neon-green/10 blur-lg rounded-full opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
-            <span className="font-heading text-white text-sm lg:text-base font-bold tracking-wide group-hover:text-neon-green transition-colors duration-300">
+            <span className="font-display text-white text-xs sm:text-sm lg:text-base font-bold tracking-wide uppercase group-hover:text-neon-green transition-colors duration-300">
               Nasiruddin Patwary
             </span>
           </button>
 
           {/* Desktop links */}
-          <div className="hidden lg:flex items-center gap-8">
+          <div className="hidden lg:flex items-center gap-6 xl:gap-8">
             {navLinks.map((link) => (
               <button
                 key={link}
                 onClick={() => scrollTo(link)}
-                className="text-white/60 hover:text-white text-sm font-medium tracking-wide transition-all duration-300 relative group"
+                className="text-white/60 hover:text-white text-sm font-display font-medium tracking-wider uppercase transition-all duration-300 relative group"
               >
                 {t(`nav.${link}`)}
                 <span className="absolute -bottom-1 left-0 w-0 h-px bg-gradient-to-r from-neon-green to-primary group-hover:w-full transition-all duration-300" />
@@ -94,7 +94,7 @@ export default function Navbar() {
               animate={{ x: 0 }}
               exit={{ x: '100%' }}
               transition={{ type: 'spring', damping: 25, stiffness: 200 }}
-              className="fixed top-0 right-0 bottom-0 w-72 bg-deep-green z-50 p-6 flex flex-col overflow-hidden"
+              className="fixed top-0 right-0 bottom-0 w-64 sm:w-72 bg-deep-green z-50 p-5 sm:p-6 flex flex-col overflow-hidden"
             >
               {/* Grid background in drawer */}
               <div className="absolute inset-0 opacity-[0.03] pointer-events-none"
@@ -111,7 +111,7 @@ export default function Navbar() {
               >
                 <X size={24} />
               </button>
-              <div className="flex flex-col gap-6 relative z-10">
+              <div className="flex flex-col gap-5 sm:gap-6 relative z-10">
                 {navLinks.map((link, i) => (
                   <motion.button
                     key={link}
@@ -119,7 +119,7 @@ export default function Navbar() {
                     animate={{ x: 0, opacity: 1 }}
                     transition={{ delay: i * 0.08 }}
                     onClick={() => scrollTo(link)}
-                    className="text-white/70 hover:text-neon-green text-lg font-heading font-bold text-left transition-all duration-300 flex items-center gap-3"
+                    className="text-white/70 hover:text-neon-green text-base sm:text-lg font-display font-bold text-left transition-all duration-300 flex items-center gap-3 uppercase tracking-wide"
                   >
                     <span className="w-4 h-px bg-neon-green/30" />
                     {t(`nav.${link}`)}

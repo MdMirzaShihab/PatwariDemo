@@ -1,11 +1,14 @@
 @import "tailwindcss";
 
 @theme {
+  /* Colors - existing + new brand colors */
   --color-primary: #006A4E;
   --color-deep-green: #004C3F;
+  --color-brand-green: #0A5E2A;
   --color-soft-green: #F0FDF4;
   --color-revolution-red: #F42A41;
   --color-dark-red: #C81D32;
+  --color-emphasis-red: #C62828;
   --color-charcoal: #0F172A;
   --color-dark-gray: #1E293B;
   --color-muted-gray: #64748B;
@@ -13,9 +16,12 @@
   --color-tech-blue: #2563EB;
   --color-gold-accent: #F59E0B;
 
-  --font-heading: "Cormorant Garamond", serif;
-  --font-body: "Libre Franklin", sans-serif;
-  --font-bangla: "Hind Siliguri", sans-serif;
+  /* Fonts - Updated for bold political authority */
+  --font-display: "Oswald", sans-serif;
+  --font-heading: "Inter", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-bangla: "Noto Sans Bengali", sans-serif;
+  --font-bangla-display: "Baloo Da 2", cursive;
   --font-serif: "Playfair Display", serif;
 }
 
@@ -32,12 +38,20 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.font-display {
+  font-family: var(--font-display);
+}
+
 .font-heading {
   font-family: var(--font-heading);
 }
 
 .font-bangla {
   font-family: var(--font-bangla);
+}
+
+.font-bangla-display {
+  font-family: var(--font-bangla-display);
 }
 
 .font-display-serif {
@@ -131,4 +145,79 @@ body {
     transparent 95%
   );
   opacity: 0.15;
+}
+
+/* ─── Hero Poster Typography ─── */
+.hero-word-gold {
+  color: var(--color-gold-accent);
+  text-shadow:
+    0 0 40px rgba(245, 158, 11, 0.4),
+    0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.hero-word-white {
+  color: white;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+  text-shadow:
+    0 0 60px rgba(255, 255, 255, 0.2),
+    0 4px 30px rgba(0, 0, 0, 0.4);
+}
+
+.hero-word-red {
+  color: var(--color-revolution-red);
+  text-shadow:
+    0 0 50px rgba(244, 42, 65, 0.5),
+    0 0 100px rgba(244, 42, 65, 0.3),
+    0 4px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Dramatic text outline for extra impact */
+.hero-text-dramatic {
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+@media (min-width: 1024px) {
+  .hero-word-white {
+    -webkit-text-stroke: 2px rgba(255, 255, 255, 0.2);
+  }
+}
+
+/* Shimmer animation for gold text */
+@keyframes goldShimmer {
+  0%, 100% {
+    text-shadow:
+      0 0 40px rgba(245, 158, 11, 0.4),
+      0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+  50% {
+    text-shadow:
+      0 0 60px rgba(245, 158, 11, 0.6),
+      0 0 80px rgba(245, 158, 11, 0.3),
+      0 4px 20px rgba(0, 0, 0, 0.3);
+  }
+}
+
+.hero-word-gold {
+  animation: goldShimmer 3s ease-in-out infinite;
+}
+
+/* Pulse animation for red text */
+@keyframes redPulse {
+  0%, 100% {
+    text-shadow:
+      0 0 50px rgba(244, 42, 65, 0.5),
+      0 0 100px rgba(244, 42, 65, 0.3),
+      0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+  50% {
+    text-shadow:
+      0 0 70px rgba(244, 42, 65, 0.7),
+      0 0 120px rgba(244, 42, 65, 0.4),
+      0 4px 20px rgba(0, 0, 0, 0.4);
+  }
+}
+
+.hero-word-red {
+  animation: redPulse 2.5s ease-in-out infinite;
 }

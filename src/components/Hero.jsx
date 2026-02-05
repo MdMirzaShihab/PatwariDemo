@@ -81,42 +81,72 @@ export default function Hero() {
         }}
       />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full flex flex-col-reverse lg:flex-row items-center gap-4 lg:gap-0 pt-24 lg:pt-0">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full flex flex-col-reverse lg:flex-row items-center gap-4 lg:gap-0 pt-20 sm:pt-24 lg:pt-0">
         {/* Left — Bold text + CTA */}
         <div className="lg:w-[48%] text-center lg:text-left lg:self-center relative z-20">
+          {/* Dramatic diagonal stripe accent - political poster style */}
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ duration: 1.5, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="absolute -left-4 sm:-left-8 lg:-left-20 top-1/2 -translate-y-1/2 w-2 sm:w-3 h-[120%] bg-gradient-to-b from-gold-accent via-revolution-red to-gold-accent origin-center -skew-x-12 hidden lg:block"
+            style={{
+              boxShadow: '0 0 40px rgba(244, 42, 65, 0.3), 0 0 80px rgba(245, 158, 11, 0.2)',
+            }}
+          />
+
           {/* Thin gold ornamental line */}
           <motion.div
             initial={{ width: 0, opacity: 0 }}
-            animate={{ width: 80, opacity: 1 }}
+            animate={{ width: 100, opacity: 1 }}
             transition={{ duration: 1, delay: 0.2 }}
-            className="h-px bg-gradient-to-r from-gold-accent/60 to-transparent mb-8 hidden lg:block"
+            className="h-0.5 bg-gradient-to-r from-gold-accent to-transparent mb-6 sm:mb-8 hidden lg:block"
           />
 
           <h1
-            className={`text-5xl sm:text-6xl lg:text-7xl xl:text-8xl font-bold text-white leading-[1.05] tracking-tight ${isBn ? 'font-bangla' : 'font-heading'}`}
+            className={`text-4xl sm:text-5xl md:text-6xl lg:text-7xl xl:text-8xl 2xl:text-9xl font-black leading-[0.95] hero-text-dramatic ${isBn ? 'font-bangla-display' : 'font-display'}`}
           >
-            {words.map((word, i) => (
-              <motion.span
-                key={i}
-                initial={{ opacity: 0, y: 60, filter: 'blur(10px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                transition={{
-                  duration: 0.8,
-                  delay: 0.5 + i * 0.18,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
-                className="inline-block mr-[0.22em]"
-              >
-                {word}
-              </motion.span>
-            ))}
+            {words.map((word, i) => {
+              // Assign dramatic colors: BUILDING=gold, TOMORROW'S=white, BANGLADESH=red
+              const colorClass = i === 0
+                ? 'hero-word-gold'
+                : i === words.length - 1
+                  ? 'hero-word-red'
+                  : 'hero-word-white';
+
+              return (
+                <motion.span
+                  key={i}
+                  initial={{ opacity: 0, y: 80, scale: 0.8, rotateX: -30 }}
+                  animate={{ opacity: 1, y: 0, scale: 1, rotateX: 0 }}
+                  transition={{
+                    duration: 1,
+                    delay: 0.4 + i * 0.25,
+                    ease: [0.22, 1, 0.36, 1],
+                  }}
+                  className={`inline-block mr-[0.15em] ${colorClass}`}
+                  style={{ display: 'inline-block' }}
+                >
+                  {word}
+                </motion.span>
+              );
+            })}
           </h1>
+
+          {/* Dramatic underline accent */}
+          <motion.div
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ duration: 1.2, delay: 1.3, ease: [0.22, 1, 0.36, 1] }}
+            className="h-1 sm:h-1.5 w-32 sm:w-48 lg:w-64 bg-gradient-to-r from-gold-accent via-revolution-red to-gold-accent mt-4 sm:mt-6 mx-auto lg:mx-0 origin-left rounded-full"
+            style={{ boxShadow: '0 0 20px rgba(244, 42, 65, 0.4)' }}
+          />
 
           <motion.p
             initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 1.4 }}
-            className={`text-white/45 text-lg lg:text-xl mt-7 max-w-lg mx-auto lg:mx-0 leading-relaxed ${isBn ? 'font-bangla' : ''}`}
+            transition={{ duration: 0.8, delay: 1.6 }}
+            className={`text-white/60 text-sm sm:text-base lg:text-lg xl:text-xl mt-5 sm:mt-6 lg:mt-7 max-w-lg mx-auto lg:mx-0 leading-relaxed font-medium tracking-wide ${isBn ? 'font-bangla' : 'font-display uppercase'}`}
           >
             {t('hero.subtitle')}
           </motion.p>
@@ -124,15 +154,23 @@ export default function Hero() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 1.7 }}
-            className="mt-10 flex flex-col sm:flex-row items-center gap-6 justify-center lg:justify-start"
+            transition={{ duration: 0.6, delay: 1.9 }}
+            className="mt-8 sm:mt-10 lg:mt-12 flex flex-col sm:flex-row items-center gap-4 sm:gap-6 justify-center lg:justify-start"
           >
-            <a
+            <motion.a
               href="#about"
-              className={`group relative inline-block bg-revolution-red hover:bg-dark-red text-white font-bold px-10 py-4 rounded-lg transition-all duration-300 hover:scale-105 cta-glow text-lg tracking-wide ${isBn ? 'font-bangla' : 'font-heading'}`}
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              className={`group relative inline-block bg-gradient-to-r from-revolution-red to-dark-red text-white font-black px-8 sm:px-10 lg:px-12 py-3.5 sm:py-4 lg:py-5 transition-all duration-300 cta-glow text-sm sm:text-base lg:text-lg tracking-widest uppercase ${isBn ? 'font-bangla' : 'font-display'}`}
+              style={{
+                clipPath: 'polygon(0 0, 100% 0, 95% 100%, 5% 100%)',
+                boxShadow: '0 8px 32px rgba(244, 42, 65, 0.4)',
+              }}
             >
               <span className="relative z-10">{t('hero.cta')}</span>
-            </a>
+              {/* Shine effect on hover */}
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-700" />
+            </motion.a>
 
             <div className="flex gap-5">
               {[Facebook, Twitter, Youtube].map((Icon, i) => (
@@ -193,7 +231,7 @@ export default function Hero() {
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-                className="relative z-10 w-72 sm:w-96 lg:w-[30rem] xl:w-[36rem] h-auto max-h-[82vh] object-contain drop-shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
+                className="relative z-10 w-48 sm:w-64 md:w-80 lg:w-[26rem] xl:w-[32rem] 2xl:w-[36rem] h-auto max-h-[50vh] sm:max-h-[60vh] lg:max-h-[82vh] object-contain drop-shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
                 style={{ transformStyle: 'preserve-3d' }}
               />
 
