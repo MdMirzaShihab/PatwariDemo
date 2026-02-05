@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion';
 
+// Full shapes for desktop
 const shapes = [
   { type: 'circle', x: '8%', y: '18%', size: 220, duration: 30, delay: 0, color: 'primary' },
   { type: 'hexagon', x: '75%', y: '12%', size: 100, duration: 26, delay: 2, color: 'primary' },
@@ -7,6 +8,12 @@ const shapes = [
   { type: 'diamond', x: '18%', y: '70%', size: 90, duration: 28, delay: 3, color: 'gold' },
   { type: 'hexagon', x: '50%', y: '5%', size: 70, duration: 22, delay: 0.5, color: 'gold' },
   { type: 'circle', x: '60%', y: '80%', size: 180, duration: 32, delay: 2.5, color: 'primary' },
+];
+
+// Reduced shapes for mobile - only 2 for subtle depth without lag
+const mobileShapes = [
+  { type: 'circle', x: '10%', y: '20%', size: 150, color: 'primary' },
+  { type: 'circle', x: '80%', y: '70%', size: 180, color: 'primary' },
 ];
 
 function CircleShape({ size, color }) {
@@ -51,7 +58,32 @@ function DiamondShape({ size, color }) {
 
 const shapeComponents = { circle: CircleShape, hexagon: HexagonShape, diamond: DiamondShape };
 
-export default function FloatingShapes() {
+export default function FloatingShapes({ isMobile = false, prefersReducedMotion = false }) {
+  // On mobile or reduced motion: render fewer, static shapes for performance
+  if (isMobile || prefersReducedMotion) {
+    return (
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        {/* Simplified ambient glow - single element, smaller blur */}
+        <div className="absolute top-1/4 left-1/4 w-72 h-72 rounded-full bg-primary/5 blur-[80px]" />
+
+        {/* Static shapes - no animations */}
+        {mobileShapes.map((shape, i) => {
+          const ShapeComp = shapeComponents[shape.type];
+          return (
+            <div
+              key={i}
+              className="absolute"
+              style={{ left: shape.x, top: shape.y }}
+            >
+              <ShapeComp size={shape.size} color={shape.color} />
+            </div>
+          );
+        })}
+      </div>
+    );
+  }
+
+  // Desktop: full animated experience
   return (
     <div className="absolute inset-0 overflow-hidden pointer-events-none">
       {/* Warm ambient glow orbs */}
@@ -65,7 +97,7 @@ export default function FloatingShapes() {
           <motion.div
             key={i}
             className="absolute"
-            style={{ left: shape.x, top: shape.y }}
+            style={{ left: shape.x, top: shape.y, willChange: 'transform' }}
             animate={{
               y: [0, -18, 0, 12, 0],
               x: [0, 8, -5, 3, 0],

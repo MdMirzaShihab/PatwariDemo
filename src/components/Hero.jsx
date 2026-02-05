@@ -1,9 +1,25 @@
-import { useRef } from 'react';
+import { useRef, useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
-import { motion, useMotionValue, useTransform, useSpring } from 'framer-motion';
+import { motion, useMotionValue, useTransform, useSpring, useReducedMotion } from 'framer-motion';
 import { ChevronDown, Facebook, Twitter, Youtube } from 'lucide-react';
 import FloatingShapes from './FloatingShapes';
 import heroImg from '../assets/images/nasirFirstRaised.png';
+
+// Hook to detect mobile/touch devices for performance optimization
+function useIsMobile() {
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 1024 || 'ontouchstart' in window);
+    };
+    checkMobile();
+    window.addEventListener('resize', checkMobile, { passive: true });
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+
+  return isMobile;
+}
 
 export default function Hero() {
   const { t, i18n } = useTranslation();
@@ -11,31 +27,28 @@ export default function Hero() {
   const heading = t('hero.heading');
   const words = heading.split(' ');
 
-  // Mouse-tracking 3D parallax
+  const isMobile = useIsMobile();
+  const prefersReducedMotion = useReducedMotion();
+
+  // Mouse-tracking 3D parallax - only active on desktop
   const containerRef = useRef(null);
   const mouseX = useMotionValue(0);
   const mouseY = useMotionValue(0);
 
-  const rotateX = useSpring(useTransform(mouseY, [-400, 400], [4, -4]), {
-    stiffness: 80,
-    damping: 30,
-  });
-  const rotateY = useSpring(useTransform(mouseX, [-400, 400], [-4, 4]), {
-    stiffness: 80,
-    damping: 30,
-  });
+  // Disable springs on mobile for better performance
+  const springConfig = isMobile ? { stiffness: 0, damping: 0 } : { stiffness: 80, damping: 30 };
+  const glowSpringConfig = isMobile ? { stiffness: 0, damping: 0 } : { stiffness: 40, damping: 30 };
+
+  const rotateX = useSpring(useTransform(mouseY, [-400, 400], [4, -4]), springConfig);
+  const rotateY = useSpring(useTransform(mouseX, [-400, 400], [-4, 4]), springConfig);
 
   // Background glow parallax — moves opposite to figure for depth
-  const glowX = useSpring(useTransform(mouseX, [-400, 400], [15, -15]), {
-    stiffness: 40,
-    damping: 30,
-  });
-  const glowY = useSpring(useTransform(mouseY, [-400, 400], [15, -15]), {
-    stiffness: 40,
-    damping: 30,
-  });
+  const glowX = useSpring(useTransform(mouseX, [-400, 400], [15, -15]), glowSpringConfig);
+  const glowY = useSpring(useTransform(mouseY, [-400, 400], [15, -15]), glowSpringConfig);
 
+  // Only track mouse on desktop
   const handleMouseMove = (e) => {
+    if (isMobile) return;
     const rect = containerRef.current?.getBoundingClientRect();
     if (!rect) return;
     mouseX.set(e.clientX - (rect.left + rect.width / 2));
@@ -43,6 +56,7 @@ export default function Hero() {
   };
 
   const handleMouseLeave = () => {
+    if (isMobile) return;
     mouseX.set(0);
     mouseY.set(0);
   };
@@ -54,32 +68,50 @@ export default function Hero() {
       onMouseLeave={handleMouseLeave}
       className="relative min-h-screen flex items-center overflow-hidden bg-gradient-to-br from-charcoal via-[#0a2a22] to-deep-green noise-overlay"
     >
-      <FloatingShapes />
+      <FloatingShapes isMobile={isMobile} prefersReducedMotion={prefersReducedMotion} />
 
       {/* Radial "sunrise" glow behind the figure — political hope motif */}
-      <motion.div
-        style={{ x: glowX, y: glowY }}
-        className="absolute right-[5%] lg:right-[12%] top-1/2 -translate-y-1/2 pointer-events-none z-[1]"
-      >
-        <div
-          className="w-[400px] h-[400px] sm:w-[500px] sm:h-[500px] lg:w-[700px] lg:h-[700px]"
-          style={{
-            borderRadius: '50%',
-            background:
-              'radial-gradient(circle, rgba(0,106,78,0.18) 0%, rgba(245,158,11,0.06) 35%, rgba(0,76,63,0.04) 55%, transparent 70%)',
-          }}
-        />
-      </motion.div>
+      {/* On mobile: static glow for better performance */}
+      {isMobile ? (
+        <div className="absolute right-[5%] lg:right-[12%] top-1/2 -translate-y-1/2 pointer-events-none z-[1]">
+          <div
+            className="w-[400px] h-[400px] sm:w-[500px] sm:h-[500px]"
+            style={{
+              borderRadius: '50%',
+              background:
+                'radial-gradient(circle, rgba(0,106,78,0.18) 0%, rgba(245,158,11,0.06) 35%, transparent 70%)',
+              willChange: 'auto',
+            }}
+          />
+        </div>
+      ) : (
+        <motion.div
+          style={{ x: glowX, y: glowY, willChange: 'transform' }}
+          className="absolute right-[5%] lg:right-[12%] top-1/2 -translate-y-1/2 pointer-events-none z-[1]"
+        >
+          <div
+            className="w-[400px] h-[400px] sm:w-[500px] sm:h-[500px] lg:w-[700px] lg:h-[700px]"
+            style={{
+              borderRadius: '50%',
+              background:
+                'radial-gradient(circle, rgba(0,106,78,0.18) 0%, rgba(245,158,11,0.06) 35%, rgba(0,76,63,0.04) 55%, transparent 70%)',
+            }}
+          />
+        </motion.div>
+      )}
 
       {/* Subtle radial rays — very faint light streaks behind figure */}
-      <div
-        className="absolute right-[10%] lg:right-[20%] top-1/2 -translate-y-1/2 w-[600px] h-[600px] lg:w-[900px] lg:h-[900px] pointer-events-none opacity-[0.04]"
-        style={{
-          background:
-            'conic-gradient(from 0deg, transparent 0deg, rgba(245,158,11,0.8) 2deg, transparent 4deg, transparent 30deg, rgba(0,106,78,0.6) 32deg, transparent 34deg, transparent 60deg, rgba(245,158,11,0.5) 62deg, transparent 64deg, transparent 90deg, rgba(0,106,78,0.4) 92deg, transparent 94deg, transparent 120deg, rgba(245,158,11,0.6) 122deg, transparent 124deg, transparent 150deg, rgba(0,106,78,0.5) 152deg, transparent 154deg, transparent 180deg, rgba(245,158,11,0.4) 182deg, transparent 184deg, transparent 210deg, rgba(0,106,78,0.6) 212deg, transparent 214deg, transparent 240deg, rgba(245,158,11,0.5) 242deg, transparent 244deg, transparent 270deg, rgba(0,106,78,0.4) 272deg, transparent 274deg, transparent 300deg, rgba(245,158,11,0.6) 302deg, transparent 304deg, transparent 330deg, rgba(0,106,78,0.5) 332deg, transparent 334deg, transparent 360deg)',
-          borderRadius: '50%',
-        }}
-      />
+      {/* Hidden on mobile for performance - complex conic-gradient is expensive */}
+      {!isMobile && (
+        <div
+          className="absolute right-[10%] lg:right-[20%] top-1/2 -translate-y-1/2 w-[600px] h-[600px] lg:w-[900px] lg:h-[900px] pointer-events-none opacity-[0.04]"
+          style={{
+            background:
+              'conic-gradient(from 0deg, transparent 0deg, rgba(245,158,11,0.8) 2deg, transparent 4deg, transparent 30deg, rgba(0,106,78,0.6) 32deg, transparent 34deg, transparent 60deg, rgba(245,158,11,0.5) 62deg, transparent 64deg, transparent 90deg, rgba(0,106,78,0.4) 92deg, transparent 94deg, transparent 120deg, rgba(245,158,11,0.6) 122deg, transparent 124deg, transparent 150deg, rgba(0,106,78,0.5) 152deg, transparent 154deg, transparent 180deg, rgba(245,158,11,0.4) 182deg, transparent 184deg, transparent 210deg, rgba(0,106,78,0.6) 212deg, transparent 214deg, transparent 240deg, rgba(245,158,11,0.5) 242deg, transparent 244deg, transparent 270deg, rgba(0,106,78,0.4) 272deg, transparent 274deg, transparent 300deg, rgba(245,158,11,0.6) 302deg, transparent 304deg, transparent 330deg, rgba(0,106,78,0.5) 332deg, transparent 334deg, transparent 360deg)',
+            borderRadius: '50%',
+          }}
+        />
+      )}
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 w-full flex flex-col-reverse lg:flex-row items-center gap-4 lg:gap-0 pt-20 sm:pt-24 lg:pt-0">
         {/* Left — Bold text + CTA */}
@@ -192,48 +224,61 @@ export default function Hero() {
         {/* Right — COMMANDING figure image with 3D depth */}
         <div className="lg:w-[52%] flex justify-center lg:justify-end relative">
           <motion.div
-            initial={{ opacity: 0, y: 120, scale: 0.8 }}
+            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 120, scale: prefersReducedMotion ? 1 : 0.8 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{
-              duration: 1.4,
+              duration: prefersReducedMotion ? 0.3 : 1.4,
               delay: 0.15,
               ease: [0.22, 1, 0.36, 1],
             }}
-            style={{ perspective: 1200 }}
+            style={{ perspective: isMobile ? 'none' : 1200 }}
           >
             <motion.div
-              style={{ rotateX, rotateY }}
+              style={isMobile ? {} : { rotateX, rotateY, willChange: 'transform' }}
               className="relative"
             >
               {/* Warm ambient glow directly behind figure */}
+              {/* Static on mobile, animated on desktop */}
               <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                <motion.div
-                  animate={{
-                    scale: [1, 1.05, 1],
-                    opacity: [0.12, 0.22, 0.12],
-                  }}
+                {isMobile || prefersReducedMotion ? (
+                  <div className="w-[110%] h-[70%] rounded-full bg-primary/20 blur-[80px] opacity-[0.17]" />
+                ) : (
+                  <motion.div
+                    animate={{
+                      scale: [1, 1.05, 1],
+                      opacity: [0.12, 0.22, 0.12],
+                    }}
+                    transition={{
+                      duration: 5,
+                      repeat: Infinity,
+                      ease: 'easeInOut',
+                    }}
+                    className="w-[110%] h-[70%] rounded-full bg-primary/20 blur-[100px]"
+                  />
+                )}
+              </div>
+
+              {/* The figure — large, free-standing, floating on desktop only */}
+              {isMobile || prefersReducedMotion ? (
+                <img
+                  src={heroImg}
+                  alt="Nasiruddin Patwary"
+                  className="relative z-10 w-48 sm:w-64 md:w-80 lg:w-[26rem] xl:w-[32rem] 2xl:w-[36rem] h-auto max-h-[50vh] sm:max-h-[60vh] lg:max-h-[82vh] object-contain drop-shadow-[0_15px_40px_rgba(0,0,0,0.35)]"
+                />
+              ) : (
+                <motion.img
+                  src={heroImg}
+                  alt="Nasiruddin Patwary"
+                  animate={{ y: [0, -10, 0] }}
                   transition={{
-                    duration: 5,
+                    duration: 6,
                     repeat: Infinity,
                     ease: 'easeInOut',
                   }}
-                  className="w-[110%] h-[70%] rounded-full bg-primary/20 blur-[100px]"
+                  className="relative z-10 w-48 sm:w-64 md:w-80 lg:w-[26rem] xl:w-[32rem] 2xl:w-[36rem] h-auto max-h-[50vh] sm:max-h-[60vh] lg:max-h-[82vh] object-contain drop-shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
+                  style={{ transformStyle: 'preserve-3d', willChange: 'transform' }}
                 />
-              </div>
-
-              {/* The figure — large, free-standing, floating */}
-              <motion.img
-                src={heroImg}
-                alt="Nasiruddin Patwary"
-                animate={{ y: [0, -10, 0] }}
-                transition={{
-                  duration: 6,
-                  repeat: Infinity,
-                  ease: 'easeInOut',
-                }}
-                className="relative z-10 w-48 sm:w-64 md:w-80 lg:w-[26rem] xl:w-[32rem] 2xl:w-[36rem] h-auto max-h-[50vh] sm:max-h-[60vh] lg:max-h-[82vh] object-contain drop-shadow-[0_20px_60px_rgba(0,0,0,0.4)]"
-                style={{ transformStyle: 'preserve-3d' }}
-              />
+              )}
 
               {/* Ground shadow beneath figure */}
               <div className="absolute -bottom-4 left-1/2 -translate-x-1/2 w-[60%] h-6 bg-black/20 blur-xl rounded-full z-0" />
